@@ -1,3 +1,16 @@
+# Windows 10 look for the Windows 11 Settings app
+#
+# What it is: a style configuration (not a standalone mod) for the Windhawk mod
+# "Windows 11 Settings Styler". Paste it into the mod settings, Textual mode.
+#
+# What it does: restyles the Settings app to resemble Windows 10 (sidebar, search
+# box, page layout, text sizes, links, controls, menus), for light and dark themes.
+# It changes appearance only and can be reverted by removing these settings.
+#
+# BEST EFFORT: provided as is, with no guarantee. It relies on the internal XAML
+# structure of the Settings app, which Windows updates can change at any time.
+# Some elements may look wrong or stay unchanged on some builds or languages.
+
 theme: ''
 styleConstants:
   - W10H_BANDH=183
@@ -771,8 +784,8 @@ controlStyles:
       - StrokeThickness=2
   - target: RadioButton > Grid#RootGrid > Grid > Windows.UI.Xaml.Shapes.Ellipse#CheckGlyph
     styles:
-      - MaxWidth=8
-      - MaxHeight=8
+      - Width=10
+      - Height=10
   - target: SystemSettings.View.StableComboBox > Grid#LayoutRoot > Border#Background, ComboBox > Grid#LayoutRoot > Border#Background
     styles:
       - Background:=<SolidColorBrush Color="{ThemeResource Win10Page}" />
@@ -1228,12 +1241,12 @@ controlStyles:
   - target: SystemSettings.View.ThemePreviewControl, SystemSettings.View.PersonalizationPreviewControl, ContentControl#ThemePreviewHost
     styles:
       - Template:=<ControlTemplate xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" TargetType="ContentControl"><Viewbox Stretch="Fill"><Canvas Width="217" Height="110" ClipToBounds="True"><Rectangle Width="217" Height="110"><Rectangle.Fill><LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5"><GradientStop Color="#FF0A4FA8" Offset="0"/><GradientStop Color="#FF0F72D2" Offset="0.45"/><GradientStop Color="#FF1B94E8" Offset="0.7"/><GradientStop Color="#FF0C6BCB" Offset="1"/></LinearGradientBrush></Rectangle.Fill></Rectangle><Polygon Points="217,0 217,110 120,110 150,60" Opacity="0.25"><Polygon.Fill><LinearGradientBrush StartPoint="1,0.5" EndPoint="0,0.5"><GradientStop Color="#FF5CC8FF" Offset="0"/><GradientStop Color="#005CC8FF" Offset="1"/></LinearGradientBrush></Polygon.Fill></Polygon><Polygon Points="217,20 150,56 160,62 217,50" Opacity="0.18" Fill="#FF9BE0FF"/><Polygon Points="127,30 154,26 154,56 127,56" Fill="#E6FFFFFF" Opacity="0.85"/><Polygon Points="158,25.5 186,21 186,56 158,56" Fill="#E6FFFFFF" Opacity="0.85"/><Polygon Points="127,60 154,60 154,90 127,86" Fill="#E6FFFFFF" Opacity="0.85"/><Polygon Points="158,60 186,60 186,95 158,90" Fill="#E6FFFFFF" Opacity="0.85"/><Rectangle Canvas.Left="0" Canvas.Top="32" Width="106" Height="78" Fill="#FF101418" Opacity="0.96"/><Rectangle Canvas.Left="0" Canvas.Top="32" Width="24" Height="78" Fill="#FF0B0E11"/><Rectangle Canvas.Left="48" Canvas.Top="34" Width="22" Height="2" Fill="#FFFFFFFF"/><Rectangle Canvas.Left="6" Canvas.Top="52" Width="12" Height="1.5" Fill="#FFE8E8E8"/><Rectangle Canvas.Left="6" Canvas.Top="60" Width="12" Height="1.5" Fill="#FF2E7BD6"/><Rectangle Canvas.Left="6" Canvas.Top="68" Width="12" Height="1.5" Fill="#FFE8E8E8"/><Rectangle Canvas.Left="6" Canvas.Top="76" Width="12" Height="1.5" Fill="#FFE8E8E8"/><Rectangle Canvas.Left="6" Canvas.Top="84" Width="12" Height="1.5" Fill="#FF2E7BD6"/><Rectangle Canvas.Left="6" Canvas.Top="92" Width="12" Height="1.5" Fill="#FFE8E8E8"/><Rectangle Canvas.Left="50" Canvas.Top="42" Width="33" Height="34" Fill="#FF1F7FD1"/><TextBlock Canvas.Left="60" Canvas.Top="53" Text="Aa" FontSize="10" FontFamily="Segoe UI" Foreground="#FFFFFFFF"/><Rectangle Canvas.Left="85" Canvas.Top="42" Width="16" Height="16" Fill="#FF2A6FB5" Stroke="#FF101418" StrokeThickness="1"/><Rectangle Canvas.Left="85" Canvas.Top="59" Width="16" Height="17" Fill="#FF3C4650" Stroke="#FF101418" StrokeThickness="1"/><Rectangle Canvas.Left="50" Canvas.Top="77" Width="16" Height="16" Fill="#FF3C4650" Stroke="#FF101418" StrokeThickness="1"/><Rectangle Canvas.Left="67" Canvas.Top="77" Width="16" Height="16" Fill="#FF2A6FB5" Stroke="#FF101418" StrokeThickness="1"/><Rectangle Canvas.Left="85" Canvas.Top="77" Width="16" Height="16" Fill="#FF3C4650" Stroke="#FF101418" StrokeThickness="1"/><Rectangle Canvas.Left="50" Canvas.Top="94" Width="51" Height="16" Fill="#FF2A6FB5" Stroke="#FF101418" StrokeThickness="1"/></Canvas></Viewbox></ControlTemplate>
-  - target: '// ==== W10+ (aggiunte): la disposizione della home non cambia. Dove un elemento serve anche alla home, la regola ripete per la home il valore originale ===='
+  - target: '// ==== W10+ (additions): the home page layout does not change. Where an element is also used by the home page, the rule repeats the original value for it ===='
     styles:
-      - '// Valgono in tutta l''app, home compresa, solo: i comandi (interruttori, slider, caselle), i risultati della ricerca, le descrizioni comando e i menu. Ogni voce si può togliere da sola'
-  - target: '// W10+ barra laterale (solo fuori dalla home), misure di Windows 10: pannello largo 320, righe alte 48, icona a 16 e testo a 48 dal bordo'
+      - '// The only things applied app-wide, home page included, are: controls (toggles, sliders, checkboxes), search results, tooltips and menus. Each entry can be removed on its own'
+  - target: '// W10+ sidebar (outside the home page only), Windows 10 metrics: pane 320 wide, rows 48 high, icon 16 and text 48 from the edge'
     styles:
-      - '// Riga Home da y=49 a y=97, casella di ricerca 288x32 a x=16 y=104, prima voce da y=144. Per spostare la casella: il 96 nella voce RootCommandSearchGrid più sotto'
+      - '// Home row from y=49 to y=97, search box 288x32 at x=16 y=104, first item from y=144. To move the box: the 96 in the RootCommandSearchGrid entry below'
   - target: Microsoft.UI.Xaml.Controls.NavigationView#PermanentNavigationView
     styles:
       - 'OpenPaneLength={{($W10M_home) > 0 ? (w10winW == `` ? 1366 : w10winW) : 320}}'
@@ -1259,9 +1272,9 @@ controlStyles:
     styles:
       - 'Margin={{($W10M_home) > 0 ? `10,7,0,0` : `7,-1,8,0`}}'
       - FontSize=15
-  - target: '// W10+ barra laterale: la voce scelta non ha fondo, resta solo il segno di accento 4x24. Sotto il puntatore la riga intera si scurisce del 10 %, premuta del 20 %'
+  - target: '// W10+ sidebar: the selected item has no background, only the 4x24 accent marker. On hover the whole row darkens by 10%, when pressed by 20%'
     styles:
-      - // Nella home il passaggio e la pressione sulle voci restano quelli originali
+      - '// On the home page, hover and pressed states of the items stay as in the original'
   - target: SystemSettings.View.SettingsNavigationViewItem > Grid#NVIRootGrid > Microsoft.UI.Xaml.Controls.Primitives.NavigationViewItemPresenter#NavigationViewItemPresenter > Grid#LayoutRoot@PointerStates
     styles:
       - Background@Selected=Transparent
@@ -1274,9 +1287,9 @@ controlStyles:
       - Width=4
       - Height=24
       - Fill:=<SolidColorBrush Color="{ThemeResource SystemAccentColor}" />
-  - target: '// W10+ casella di ricerca della barra laterale (solo fuori dalla home): 288x32 con il bordo di 2 px compreso, come in Windows 10'
+  - target: '// W10+ sidebar search box (outside the home page only): 288x32 including the 2 px border, as in Windows 10'
     styles:
-      - '// Prima era 266x45. Testo di 15 px con i margini interni di Windows 10 (10,3,6,5). Il bordo lo disegna la griglia interna (regola originale): quello della casella qui vale 0 per non contarlo due volte'
+      - '// It used to be 266x45. 15 px text with the Windows 10 padding (10,3,6,5). The border is drawn by the inner grid (original rule): the box''s own border is 0 here so it is not counted twice'
   - target: SystemSettings.View.RootPage > Grid#RootPageGrid > Grid#RootCommandSearchGrid
     styles:
       - 'Margin={{($W10M_home) > 0 ? 0 : 16}},{{($W10M_home) > 0 ? $W10H_SEARCH : 96}},0,0'
@@ -1294,15 +1307,15 @@ controlStyles:
     styles:
       - 'MinHeight={{($W10M_home) > 0 ? 32 : 28}}'
       - 'Margin={{($W10M_home) > 0 ? skip() : `0`}}'
-  - target: '// W10+ risultati della ricerca: 12 px fra icona e testo (una regola generale sulle icone li aveva tolti e il testo toccava l''icona)'
+  - target: '// W10+ search results: 12 px between icon and text (a general icon rule had removed it and the text touched the icon)'
     styles:
-      - '// Tre bersagli alternativi: quelli che non esistono non fanno nulla'
+      - '// Three alternative targets: those that do not exist do nothing'
   - target: ListView#SuggestionsList > * > Grid > FontIcon, Border#SuggestionsContainer > * > Grid > FontIcon, Windows.UI.Xaml.Controls.Primitives.ListViewItemPresenter > Grid > FontIcon
     styles:
       - Margin=0,1,12,0
-  - target: '// W10+ pagine: contenuto allineato a sinistra subito dopo la barra laterale, come in Windows 10, invece che al centro della finestra'
+  - target: '// W10+ pages: content left-aligned right after the sidebar, as in Windows 10, instead of centred in the window'
     styles:
-      - // Colonna larga al massimo 700; il titolo segue lo stesso bordo. Nella home non cambia nulla. Se titolo e contenuto non risultano allineati, togliere le due voci che seguono
+      - '// Column at most 700 wide; the title follows the same edge. Nothing changes on the home page. If title and content are not aligned, remove the two entries that follow'
   - target: ContentControl#HeaderContent > ContentPresenter > SystemSettings.View.AlignableContentControl#PermanentNavViewHeaderAlignControl
     styles:
       - 'HorizontalAlignment={{($W10M_home) > 0 ? skip() : `Left`}}'
@@ -1310,9 +1323,9 @@ controlStyles:
     styles:
       - 'HorizontalAlignment={{($W10M_home) > 0 ? skip() : `Left`}}'
       - 'Width={{($W10M_home) > 0 ? skip() : min(700, max(280, (w10winW == `` ? 1366 : w10winW) - (w10navMode == `w10c` ? 48 : (w10navMode == `w10m` ? 0 : 320)) - 96))}}'
-  - target: '// W10+ pagine: titoli delle sezioni a 20 px come in Windows 10 (Windows 11: 14)'
+  - target: '// W10+ pages: section titles at 20 px as in Windows 10 (Windows 11: 14)'
     styles:
-      - // Vale per il primo testo di ogni gruppo della pagina (non per i gruppi annidati) e per le intestazioni degli elenchi
+      - '// Applies to the first text of each group on the page (not nested groups) and to list headers'
   - target: ScrollViewer#SettingsPageHostPanel > * > ItemsControl > ItemsPresenter > SystemSettings.View.SpacingStackPanel > ContentPresenter > SystemSettings.View.AlignableContentControl > SystemSettings.View.SpacingStackPanel > TextBlock[1], ScrollViewer#SettingsPageHostPanel > * > ItemsControl > SystemSettings.View.SpacingStackPanel > ContentPresenter > SystemSettings.View.AlignableContentControl > SystemSettings.View.SpacingStackPanel > TextBlock[1]
     styles:
       - FontSize=20
@@ -1320,33 +1333,33 @@ controlStyles:
     styles:
       - FontSize=20
       - FontWeight=Normal
-  - target: '// W10+ pagine: il corpo di Windows 10 è 15 px (Windows 11: 14). Titoli delle voci e testo dei comandi'
+  - target: '// W10+ pages: Windows 10 body text is 15 px (Windows 11: 14). Item titles and control text'
     styles:
-      - '// Da togliere se le righe sembrano troppo grandi: le due voci che seguono'
+      - '// Remove the two entries that follow if the rows look too large'
   - target: Frame#PermanentNavRootFrame > * > ContentPresenter#TitleContent > TextBlock, Frame#PermanentNavRootFrame > * > ContentPresenter#TitleContent > * > TextBlock
     styles:
       - FontSize=15
   - target: Frame#PermanentNavRootFrame > * > ComboBox, Frame#PermanentNavRootFrame > * > SystemSettings.View.StableComboBox, Frame#PermanentNavRootFrame > * > ToggleSwitch, Frame#PermanentNavRootFrame > * > CheckBox, Frame#PermanentNavRootFrame > * > RadioButton, Frame#PermanentNavRootFrame > * > Button, Frame#PermanentNavRootFrame > * > HyperlinkButton, Frame#PermanentNavRootFrame > * > TextBox, Frame#PermanentNavRootFrame > * > PasswordBox
     styles:
       - FontSize=15
-  - target: '// W10+ link: colore di accento pieno (tema scuro: accento chiaro) invece dell''accento scuro di Windows 11'
+  - target: '// W10+ links: full accent colour (dark theme: light accent) instead of the Windows 11 dark accent'
     styles:
-      - '// Due bersagli per sicurezza: il comando e il suo contenuto'
+      - '// Two targets to be safe: the control and its content'
   - target: Frame#PermanentNavRootFrame > * > HyperlinkButton
     styles:
       - Foreground:=<SolidColorBrush Color="{ThemeResource Win10Link}" />
   - target: Frame#PermanentNavRootFrame > * > HyperlinkButton > ContentPresenter#ContentPresenter
     styles:
       - Foreground:=<SolidColorBrush Color="{ThemeResource Win10Link}" />
-  - target: '// W10+ caselle di testo nelle pagine: bordo di 2 px'
+  - target: '// W10+ text boxes on pages: 2 px border'
     styles:
-      - '// Con il fuoco il bordo diventa di accento: risorse TextControl in fondo'
+      - '// When focused the border takes the accent colour: see the TextControl resources at the bottom'
   - target: Frame#PermanentNavRootFrame > * > TextBox, Frame#PermanentNavRootFrame > * > PasswordBox, Frame#PermanentNavRootFrame > * > SystemSettings.View.WatermarkTextBox
     styles:
       - BorderThickness=2
-  - target: '// W10+ interruttore: acceso con l''accento pieno (era la tonalità scura di Windows 11), più chiaro al passaggio, grigio mentre si preme'
+  - target: '// W10+ toggle: full accent when on (it was the Windows 11 dark shade), lighter on hover, grey while pressed'
     styles:
-      - '// Spento: anello e pomello neri all''80 %, neri pieni al passaggio. I colori seguono il tema chiaro o scuro'
+      - '// Off: ring and knob black at 80%, solid black on hover. Colours follow the light or dark theme'
   - target: Windows.UI.Xaml.Controls.ToggleSwitch > Windows.UI.Xaml.Controls.Grid@CommonStates > Windows.UI.Xaml.Controls.Grid > Windows.UI.Xaml.Shapes.Rectangle#SwitchKnobBounds
     styles:
       - Fill:=<SolidColorBrush Color="{ThemeResource SystemAccentColor}" />
@@ -1371,9 +1384,9 @@ controlStyles:
     styles:
       - Background:=<SolidColorBrush Color="{ThemeResource SystemChromeWhiteColor}" />
       - Background@Disabled:=<SolidColorBrush Color="{ThemeResource SystemBaseLowColor}" />
-  - target: '// W10+ slider: traccia di 2 px, parte piena di accento, cursore 8x24 con raggio 4 (nero al passaggio, grigio premuto)'
+  - target: '// W10+ slider: 2 px track, accent filled part, 8x24 thumb with radius 4 (black on hover, grey when pressed)'
     styles:
-      - '// I bersagli usano i nomi delle parti e non la classe Slider: così valgono anche per lo slider della luminosità, che le regole originali non raggiungono'
+      - '// Targets use part names rather than the Slider class, so they also apply to the brightness slider, which the original rules do not reach'
   - target: Grid#SliderContainer > Grid#HorizontalTemplate > Windows.UI.Xaml.Controls.Primitives.Thumb#HorizontalThumb
     styles:
       - Width=8
@@ -1413,9 +1426,9 @@ controlStyles:
   - target: Windows.UI.Xaml.Controls.Primitives.Thumb#HorizontalThumb > Border, Windows.UI.Xaml.Controls.Primitives.Thumb#VerticalThumb > Border
     styles:
       - CornerRadius=4
-  - target: '// W10+ casella di controllo: bordo nero all''80 % da vuota, piena di accento da spuntata, bordo nero al passaggio, grigia mentre si preme'
+  - target: '// W10+ checkbox: black 80% border when empty, filled with accent when checked, black border on hover, grey while pressed'
     styles:
-      - // Segno di spunta bianco; la seconda voce ha due bersagli perché il segno cambia tipo secondo la versione
+      - '// White check mark; the second entry has two targets because the mark''s type changes with the version'
   - target: CheckBox > Grid#RootGrid@CombinedStates > Grid > Rectangle#NormalRectangle
     styles:
       - Stroke:=<SolidColorBrush Color="{ThemeResource SystemBaseMediumHighColor}" />
@@ -1443,9 +1456,9 @@ controlStyles:
       - Foreground@IndeterminatePointerOver:=<SolidColorBrush Color="{ThemeResource SystemBaseHighColor}" />
       - Foreground@IndeterminatePressed:=<SolidColorBrush Color="{ThemeResource SystemBaseMediumColor}" />
       - Foreground@IndeterminateDisabled:=<SolidColorBrush Color="{ThemeResource SystemBaseMediumLowColor}" />
-  - target: '// W10+ opzione: anello nero all''80 % da vuota; da scelta anello di accento da 2 px con il punto scuro da 10 px'
+  - target: '// W10+ radio button: black 80% ring when empty; when selected, 2 px accent ring with a 10 px dark dot'
     styles:
-      - '// Prima: cerchio pieno con punto bianco da 8 px'
+      - '// Before: filled circle with an 8 px white dot'
   - target: RadioButton > Grid#RootGrid@CommonStates > Grid > Windows.UI.Xaml.Shapes.Ellipse#OuterEllipse
     styles:
       - Stroke:=<SolidColorBrush Color="{ThemeResource SystemBaseMediumHighColor}" />
@@ -1467,14 +1480,14 @@ controlStyles:
       - Fill@Pressed:=<SolidColorBrush Color="{ThemeResource SystemBaseMediumColor}" />
       - Fill@Disabled:=<SolidColorBrush Color="{ThemeResource SystemBaseMediumLowColor}" />
       - Stroke=Transparent
-      - MaxWidth=10
-      - MaxHeight=10
+      - Width=10
+      - Height=10
   - target: RadioButton > Grid#RootGrid > Grid > Border#PressedCheckGlyph
     styles:
       - Visibility=Collapsed
-  - target: '// W10+ casella combinata: bordo più scuro al passaggio, fondo grigio mentre si preme e da disattivata'
+  - target: '// W10+ combo box: darker border on hover, grey background while pressed and when disabled'
     styles:
-      - // Stessi valori di partenza della regola originale; qui si aggiungono gli stati
+      - '// Same starting values as the original rule; the states are added here'
   - target: SystemSettings.View.StableComboBox > Grid#LayoutRoot@CommonStates > Border#Background, ComboBox > Grid#LayoutRoot@CommonStates > Border#Background
     styles:
       - Background:=<SolidColorBrush Color="{ThemeResource Win10Page}" />
@@ -1483,9 +1496,9 @@ controlStyles:
       - BorderBrush:=<SolidColorBrush Color="{ThemeResource Win10SearchBorder}" />
       - BorderBrush@PointerOver:=<SolidColorBrush Color="{ThemeResource SystemBaseMediumColor}" />
       - BorderBrush@Disabled:=<SolidColorBrush Color="{ThemeResource SystemBaseLowColor}" />
-  - target: '// W10+ elenco della casella combinata: pieno, senza la pillola di Windows 11, voci larghe quanto l''elenco'
+  - target: '// W10+ combo box list: solid, without the Windows 11 pill, items as wide as the list'
     styles:
-      - // Voce scelta con il fondo di accento trasparente, le altre grigie al passaggio
+      - '// Selected item with translucent accent background, the others grey on hover'
   - target: ComboBoxItem > Grid#LayoutRoot@CommonStates
     styles:
       - Margin=0
@@ -1503,9 +1516,9 @@ controlStyles:
       - Background={ThemeResource SystemControlBackgroundChromeMediumLowBrush}
       - BorderBrush:=<SolidColorBrush Color="{ThemeResource Win10TransientBorder}" />
       - BorderThickness=1
-  - target: '// W10+ descrizioni comando, riquadri a comparsa e menu: fondo pieno e bordo sottile al posto dell''acrilico'
+  - target: '// W10+ tooltips, flyouts and menus: solid background and thin border instead of acrylic'
     styles:
-      - // Colori di Windows 10 19H1 e successivi
+      - '// Colours of Windows 10 19H1 and later'
   - target: ToolTip
     styles:
       - Background={ThemeResource SystemControlBackgroundChromeMediumLowBrush}
@@ -1517,6 +1530,15 @@ controlStyles:
       - Background={ThemeResource SystemControlBackgroundChromeMediumLowBrush}
       - BorderBrush:=<SolidColorBrush Color="{ThemeResource Win10TransientBorder}" />
       - BorderThickness=1
+  - target: TextBox#CommandSearchTextBox > Grid > Button#QueryButton > ContentPresenter
+    styles:
+      - Margin=0,3,0,0
+  - target: TextBox#CommandSearchTextBox > Grid > Button#QueryButton > ContentPresenter > FontIcon > Grid > TextBlock
+    styles:
+      - FontSize=12
+  - target: SystemSettings.View.HeroUserControl > * > Grid#CharmInfoGrid > FontIcon#CharmItemIcon
+    styles:
+      - FontFamily=Segoe Fluent Icons
 themeResourceVariables:
   - Win10Pane@Light=#E6E6E6
   - Win10Pane@Dark=#1F1F1F
@@ -1654,26 +1676,26 @@ themeResourceVariables:
   - Win10AcrylicFallback@Dark:=<Color>#FF1F1F1F</Color>
   - ControlCornerRadius=0
   - OverlayCornerRadius=0
-  - '// ==== W10+ (aggiunte): risorse, secondo livello. Stessi valori di Windows 10 delle regole sugli elementi, per tema chiaro e scuro ===='
-  - // Servono ai comandi che le regole non raggiungono. Valgono per i comandi creati dopo il caricamento della mod
-  - // W10+ colori usati dalle regole aggiunte, nella stessa forma dei colori Win10 originali (le regole li leggono come colore di un pennello)
+  - '// ==== W10+ (additions): resources, second level. Same Windows 10 values as the element rules, for light and dark theme ===='
+  - '// They cover controls the rules do not reach. They apply to controls created after the mod is loaded'
+  - '// W10+ colours used by the added rules, in the same form as the original Win10 colours (rules read them as a brush colour)'
   - Win10Link@Light={ThemeResource SystemAccentColor}
   - Win10Link@Dark={ThemeResource SystemAccentColorLight2}
   - Win10TransientBorder@Light=#24000000
   - Win10TransientBorder@Dark=#5C000000
-  - '// W10+ caratteri: riserva a livello di risorse per ciò che le regole non raggiungono. Icone: prima Windows 10, poi Windows 11'
+  - '// W10+ fonts: resource-level fallback for what the rules do not reach. Icons: Windows 10 first, then Windows 11'
   - ContentControlThemeFontFamily@Light:=<FontFamily>Segoe UI, Segoe MDL2 Assets, Segoe Fluent Icons</FontFamily>
   - ContentControlThemeFontFamily@Dark:=<FontFamily>Segoe UI, Segoe MDL2 Assets, Segoe Fluent Icons</FontFamily>
   - SymbolThemeFontFamily@Light:=<FontFamily>Segoe MDL2 Assets, Segoe Fluent Icons</FontFamily>
   - SymbolThemeFontFamily@Dark:=<FontFamily>Segoe MDL2 Assets, Segoe Fluent Icons</FontFamily>
-  - '// W10+ caselle di testo: con il fuoco il bordo è di accento e resta di 2 px (la casella di ricerca ha il suo bordo e non cambia)'
+  - '// W10+ text boxes: when focused the border takes the accent colour and stays 2 px (the search box has its own border and does not change)'
   - TextControlBorderBrushFocused@Light:=<SolidColorBrush Color="{ThemeResource SystemAccentColor}" />
   - TextControlBorderBrushFocused@Dark:=<SolidColorBrush Color="{ThemeResource SystemAccentColor}" />
   - TextControlElevationBorderFocusedBrush@Light:=<SolidColorBrush Color="{ThemeResource SystemAccentColor}" />
   - TextControlElevationBorderFocusedBrush@Dark:=<SolidColorBrush Color="{ThemeResource SystemAccentColor}" />
   - TextControlBorderThemeThicknessFocused@Light:=<Thickness>2</Thickness>
   - TextControlBorderThemeThicknessFocused@Dark:=<Thickness>2</Thickness>
-  - // W10+ misure di Windows 10 come riserva delle regole sugli elementi
+  - '// W10+ Windows 10 metrics as a fallback for the element rules'
   - ComboBoxBorderThemeThickness@Light:=<Thickness>2</Thickness>
   - ComboBoxBorderThemeThickness@Dark:=<Thickness>2</Thickness>
   - RadioButtonBorderThemeThickness@Light:=<x:Double>2</x:Double>
@@ -1690,7 +1712,7 @@ themeResourceVariables:
   - NavigationViewSelectionIndicatorHeight@Dark:=<x:Double>24</x:Double>
   - NavigationViewSelectionIndicatorRadius@Light:=<x:Double>0</x:Double>
   - NavigationViewSelectionIndicatorRadius@Dark:=<x:Double>0</x:Double>
-  - '// W10+ interruttori: acceso con l''accento pieno e il pomello bianco, grigio mentre si preme, spento e disattivato'
+  - '// W10+ toggles: full accent with white knob when on, grey while pressed, off and disabled'
   - ToggleSwitchContentForeground@Light:=<SolidColorBrush Color="#FF000000" />
   - ToggleSwitchContentForeground@Dark:=<SolidColorBrush Color="#FFFFFFFF" />
   - ToggleSwitchContentForegroundDisabled@Light:=<SolidColorBrush Color="#66000000" />
@@ -1733,7 +1755,7 @@ themeResourceVariables:
   - ToggleSwitchKnobFillOnPressed@Dark:=<SolidColorBrush Color="#FFFFFFFF" />
   - ToggleSwitchKnobFillOnDisabled@Light:=<SolidColorBrush Color="#33000000" />
   - ToggleSwitchKnobFillOnDisabled@Dark:=<SolidColorBrush Color="#33FFFFFF" />
-  - '// W10+ slider: traccia, parte piena e cursore in tutti gli stati'
+  - '// W10+ sliders: track, filled part and thumb in all states'
   - SliderThumbBackground@Light:=<SolidColorBrush Color="{ThemeResource SystemAccentColor}" />
   - SliderThumbBackground@Dark:=<SolidColorBrush Color="{ThemeResource SystemAccentColor}" />
   - SliderThumbBackgroundPointerOver@Light:=<SolidColorBrush Color="#FF171717" />
@@ -1762,7 +1784,7 @@ themeResourceVariables:
   - SliderThumbBorderBrush@Dark:=<SolidColorBrush Color="#00FFFFFF" />
   - SliderOuterThumbBackground@Light:=<SolidColorBrush Color="{ThemeResource SystemAccentColor}" />
   - SliderOuterThumbBackground@Dark:=<SolidColorBrush Color="{ThemeResource SystemAccentColor}" />
-  - '// W10+ caselle combinate: bordo e fondo al passaggio, premuto e disattivato; elenco e voci'
+  - '// W10+ combo boxes: border and background on hover, pressed and disabled; list and items'
   - ComboBoxItemForeground@Light:=<SolidColorBrush Color="#FF000000" />
   - ComboBoxItemForeground@Dark:=<SolidColorBrush Color="#FFFFFFFF" />
   - ComboBoxItemForegroundPressed@Light:=<SolidColorBrush Color="#FF000000" />
@@ -1831,7 +1853,7 @@ themeResourceVariables:
   - ComboBoxDropDownBorderBrush@Dark:=<SolidColorBrush Color="#5C000000" />
   - ComboBoxItemPillFillBrush@Light:=<SolidColorBrush Color="#00FFFFFF" />
   - ComboBoxItemPillFillBrush@Dark:=<SolidColorBrush Color="#00FFFFFF" />
-  - '// W10+ menu: voci al passaggio e premute, fondo e bordo'
+  - '// W10+ menus: items on hover and pressed, background and border'
   - MenuFlyoutItemBackgroundPointerOver@Light:=<SolidColorBrush Color="#19000000" />
   - MenuFlyoutItemBackgroundPointerOver@Dark:=<SolidColorBrush Color="#19FFFFFF" />
   - MenuFlyoutItemBackgroundPressed@Light:=<SolidColorBrush Color="#33000000" />
@@ -1846,7 +1868,7 @@ themeResourceVariables:
   - MenuFlyoutPresenterBackground@Dark:=<SolidColorBrush Color="#FF2B2B2B" />
   - MenuFlyoutPresenterBorderBrush@Light:=<SolidColorBrush Color="#24000000" />
   - MenuFlyoutPresenterBorderBrush@Dark:=<SolidColorBrush Color="#5C000000" />
-  - '// W10+ caselle di controllo: bordo scuro da spente, accento piene, bordo nero al passaggio, grigie premute'
+  - '// W10+ checkboxes: dark border when off, accent when filled, black border on hover, grey when pressed'
   - CheckBoxCheckBackgroundStrokeUnchecked@Light:=<SolidColorBrush Color="#CC000000" />
   - CheckBoxCheckBackgroundStrokeUnchecked@Dark:=<SolidColorBrush Color="#CCFFFFFF" />
   - CheckBoxCheckBackgroundStrokeUncheckedPointerOver@Light:=<SolidColorBrush Color="#FF000000" />
@@ -1933,7 +1955,7 @@ themeResourceVariables:
   - CheckBoxForegroundIndeterminatePressed@Dark:=<SolidColorBrush Color="#FFFFFFFF" />
   - CheckBoxForegroundIndeterminateDisabled@Light:=<SolidColorBrush Color="#66000000" />
   - CheckBoxForegroundIndeterminateDisabled@Dark:=<SolidColorBrush Color="#66FFFFFF" />
-  - '// W10+ opzioni: anello scuro, anello di accento con punto scuro da scelte'
+  - '// W10+ radio buttons: dark ring, accent ring with dark dot when selected'
   - RadioButtonForeground@Light:=<SolidColorBrush Color="#FF000000" />
   - RadioButtonForeground@Dark:=<SolidColorBrush Color="#FFFFFFFF" />
   - RadioButtonForegroundPointerOver@Light:=<SolidColorBrush Color="#FF000000" />
@@ -1996,7 +2018,7 @@ themeResourceVariables:
   - RadioButtonCheckGlyphStrokeCheckedPressed@Dark:=<SolidColorBrush Color="#00FFFFFF" />
   - RadioButtonCheckGlyphStrokeCheckedDisabled@Light:=<SolidColorBrush Color="#00FFFFFF" />
   - RadioButtonCheckGlyphStrokeCheckedDisabled@Dark:=<SolidColorBrush Color="#00FFFFFF" />
-  - // W10+ descrizioni comando, riquadri a comparsa, finestre di dialogo
+  - '// W10+ tooltips, flyouts, dialogs'
   - ToolTipBackgroundBrush@Light:=<SolidColorBrush Color="#FFF2F2F2" />
   - ToolTipBackgroundBrush@Dark:=<SolidColorBrush Color="#FF2B2B2B" />
   - ToolTipBackground@Light:=<SolidColorBrush Color="#FFF2F2F2" />
@@ -2021,7 +2043,7 @@ themeResourceVariables:
   - ContentDialogBackground@Dark:=<SolidColorBrush Color="#FF000000" />
   - ContentDialogForeground@Light:=<SolidColorBrush Color="#FF000000" />
   - ContentDialogForeground@Dark:=<SolidColorBrush Color="#FFFFFFFF" />
-  - '// W10+ elenco a sinistra: segno della pagina scelta di accento pieno, nessun fondo sulla voce scelta'
+  - '// W10+ left list: full accent marker for the selected page, no background on the selected item'
   - NavigationViewSelectionIndicatorForeground@Light:=<SolidColorBrush Color="{ThemeResource SystemAccentColor}" />
   - NavigationViewSelectionIndicatorForeground@Dark:=<SolidColorBrush Color="{ThemeResource SystemAccentColor}" />
   - NavigationViewItemBackgroundSelected@Light:=<SolidColorBrush Color="#00FFFFFF" />
@@ -2030,12 +2052,12 @@ themeResourceVariables:
   - NavigationViewItemBackgroundSelectedPointerOver@Dark:=<SolidColorBrush Color="#19FFFFFF" />
   - NavigationViewItemBackgroundSelectedPressed@Light:=<SolidColorBrush Color="#33000000" />
   - NavigationViewItemBackgroundSelectedPressed@Dark:=<SolidColorBrush Color="#33FFFFFF" />
-  - // W10+ righe degli elenchi al passaggio e premute
+  - '// W10+ list rows on hover and pressed'
   - ListViewItemBackgroundPointerOver@Light:=<SolidColorBrush Color="#19000000" />
   - ListViewItemBackgroundPointerOver@Dark:=<SolidColorBrush Color="#19FFFFFF" />
   - ListViewItemBackgroundPressed@Light:=<SolidColorBrush Color="#33000000" />
   - ListViewItemBackgroundPressed@Dark:=<SolidColorBrush Color="#33FFFFFF" />
-  - '// W10+ barre di scorrimento: grigi di Windows 10'
+  - '// W10+ scrollbars: Windows 10 greys'
   - ScrollBarThumbFill@Light:=<SolidColorBrush Color="#FF7A7A7A" />
   - ScrollBarThumbFill@Dark:=<SolidColorBrush Color="#FF858585" />
   - ScrollBarThumbFillPointerOver@Light:=<SolidColorBrush Color="#66000000" />
@@ -2066,7 +2088,7 @@ themeResourceVariables:
   - ScrollBarTrackStroke@Dark:=<SolidColorBrush Color="#00FFFFFF" />
   - ScrollBarTrackStrokePointerOver@Light:=<SolidColorBrush Color="#00FFFFFF" />
   - ScrollBarTrackStrokePointerOver@Dark:=<SolidColorBrush Color="#00FFFFFF" />
-  - // W10+ link nel testo
+  - '// W10+ links in text'
   - HyperlinkForeground@Light:=<SolidColorBrush Color="{ThemeResource SystemAccentColor}" />
   - HyperlinkForeground@Dark:=<SolidColorBrush Color="{ThemeResource SystemAccentColorLight2}" />
   - HyperlinkForegroundPointerOver@Light:=<SolidColorBrush Color="#99000000" />
